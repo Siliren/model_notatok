@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background-color: #f9f9f9; }
+        h1 { color: #333; border-bottom: 2px solid #ccc; padding-bottom: 10px; }
+        .note-card { background: white; border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .note-title { margin-top: 0; color: #007bff; }
+        .note-meta { font-size: 0.85em; color: #666; margin-bottom: 15px; }
+        .category-badge { background-color: #e2e3e5; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+        .note-text { line-height: 1.6; color: #444; }
+    </style>
+</head>
+<body>
+
+    <h1>{{ title }}</h1>
+
+    <!-- Перевіряємо, чи є взагалі нотатки в базі -->
+    {% if notes %}
+        <!-- Запускаємо цикл по всім нотаткам -->
+        {% for note in notes %}
+            <div class="note-card">
+                <h2 class="note-title">{{ note.title }}</h2>
+                
+                <div class="note-meta">
+                    <!-- Звертаємося до пов'язаної категорії через крапку -->
+                    Категорія: <span class="category-badge">{{ note.category.title }}</span> | 
+                    Нагадування: <strong>{{ note.reminder|date:"d.m.Y H:i" }}</strong>
+                </div>
+                
+                <div class="note-text">
+                    <!-- linebreaks міняє звичайні переноси рядків на HTML-теги <p> і <br> -->
+                    {{ note.text|linebreaks }}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>У вас поки немає жодної нотатки. Створіть їх в адмінці або через shell!</p>
+    {% endif %}
+
+</body>
+</html>
